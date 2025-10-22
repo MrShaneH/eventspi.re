@@ -15,6 +15,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@ngtestwrk/data-access": ["packages/client/data-access/src/index.ts"],
       "@ngtestwrk/datatypes": ["packages/shared/datatypes/src/index.ts"]
     }
   },

@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { Component, inject } from '@angular/core';
+import { DataAccessService } from '@ngtestwrk/data-access';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   protected title = 'ngapp';
+  protected dataAccessService = inject(DataAccessService);
+  protected userResource = this.dataAccessService.userResource;
 }
