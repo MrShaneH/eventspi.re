@@ -1,0 +1,22 @@
+<div class="shell">
+  <header class="shell__topbar">
+    <div class="shell__brand">
+      <span class="shell__logo">Eventspire</span>
+      <span class="shell__tagline">Event-led travel intelligence</span>
+    </div>
+    <nav class="shell__nav" aria-label="Primary navigation">
+      <a routerLink="/experiences" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Experiences
+      </a>
+      <a href="#" aria-disabled="true">Insights</a>
+      <a href="#" aria-disabled="true">Partners</a>
+    </nav>
+    <div class="shell__actions">
+      <button type="button" class="shell__support">Support</button>
+      <button type="button" class="shell__primary">New experience</button>
+    </div>
+  </header>
+  <main class="shell__main">
+    <router-outlet />
+  </main>
+</div>

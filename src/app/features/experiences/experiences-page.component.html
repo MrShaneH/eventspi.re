@@ -1,0 +1,180 @@
+<div class="page">
+  <header class="intro">
+    <div class="intro__meta">
+      <p class="eyebrow">Experiences</p>
+      <h1>Curate event-led journeys with agent support</h1>
+      <p class="lead">
+        Anchor each Experience to a headline event, layer travel and stay preferences, then let the
+        assigned agent orchestrate the itinerary across air, land, and sea.
+      </p>
+      <button class="primary-action" type="button">Start a new experience</button>
+    </div>
+    <div class="intro__panel">
+      <h2>Activation checklist</h2>
+      <ul>
+        <li>
+          <span class="marker marker--ready"></span>
+          Capture event context &mdash; dates, venue, reason for travel
+        </li>
+        <li>
+          <span class="marker marker--ready"></span>
+          Define travel radius, cabin class, and flexibility windows
+        </li>
+        <li>
+          <span class="marker marker--pending"></span>
+          Confirm accommodation style, check-in needs, and add-ons
+        </li>
+        <li>
+          <span class="marker marker--pending"></span>
+          Submit to agent with notes on budgets or VIP considerations
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="workspace">
+    <article class="experience-list">
+      <header>
+        <div>
+          <h2>Active experiences</h2>
+          <p>Track planning status and agent focus areas.</p>
+        </div>
+        <button class="tertiary-action" type="button">View archive</button>
+      </header>
+
+      <div class="experience-list__grid">
+        @for (experience of experiences(); track experience.id) {
+          <section class="experience-card" aria-label="Experience summary">
+            <div class="experience-card__header">
+              <p class="experience-card__tag">{{ experience.eventType }}</p>
+              <span
+                class="experience-card__status"
+                [ngClass]="'experience-card__status--' + statusClass(experience.status)"
+              >
+                {{ experience.status }}
+              </span>
+            </div>
+            <h3>{{ experience.name }}</h3>
+            <p class="experience-card__location">{{ experience.location }}</p>
+            <p class="experience-card__date">{{ experience.dateRange }}</p>
+            <dl class="experience-card__meta">
+              <div>
+                <dt>Agent</dt>
+                <dd>{{ experience.agent }}</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>{{ experience.focus }}</dd>
+              </div>
+            </dl>
+            <button class="ghost-action" type="button">Open experience</button>
+          </section>
+        }
+      </div>
+    </article>
+
+    <aside class="experience-composer" aria-label="Create experience form">
+      <header>
+        <h2>Compose a new experience</h2>
+        <p>Provide the event anchor and preferences. Save as draft or dispatch to an agent.</p>
+      </header>
+      <form>
+        <fieldset>
+          <legend>Event anchor</legend>
+          <label>
+            Event name
+            <input type="text" placeholder="e.g., Tokyo Jazz Nights" />
+          </label>
+          <label>
+            Type
+            <input type="text" placeholder="Concert, tournament, workshop…" />
+          </label>
+          <div class="two-column">
+            <label>
+              Start date
+              <input type="date" />
+            </label>
+            <label>
+              End date
+              <input type="date" />
+            </label>
+          </div>
+          <label>
+            Destination city
+            <input type="text" placeholder="City, Country" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Travel coverage</legend>
+          <div class="two-column">
+            <label>
+              Departure city
+              <input type="text" placeholder="Home airport or station" />
+            </label>
+            <label>
+              Cabin / class preference
+              <input type="text" placeholder="Premium economy, first, sleeper cabin…" />
+            </label>
+          </div>
+          <label>
+            Flex window
+            <input type="text" placeholder="± 1 day, fixed dates, weekend only…" />
+          </label>
+          <label>
+            Notes for agent
+            <textarea rows="3" placeholder="Connections to avoid, loyalty programs, accessibility needs"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Stay preferences</legend>
+          <div class="two-column">
+            <label>
+              Style
+              <input type="text" placeholder="Boutique hotel, serviced apartment, villa…" />
+            </label>
+            <label>
+              Budget range
+              <input type="text" placeholder="$250–$350 per night" />
+            </label>
+          </div>
+          <label>
+            Room requirements
+            <input type="text" placeholder="King bed, adjoining rooms, workspace…" />
+          </label>
+          <label>
+            Extras
+            <textarea rows="2" placeholder="Late checkout, spa passes, event transport included…"></textarea>
+          </label>
+        </fieldset>
+        <div class="form-actions">
+          <button type="button" class="ghost-action">Save draft</button>
+          <button type="submit" class="primary-action">Dispatch to agent</button>
+        </div>
+      </form>
+    </aside>
+  </section>
+
+  <section class="agent-progress" aria-label="Agent progress">
+    <header>
+      <div>
+        <h2>Agent timeline</h2>
+        <p>{{ activeExperience()?.agent }} is curating "{{ activeExperience()?.name }}".</p>
+      </div>
+      <button class="tertiary-action" type="button">Sync itinerary</button>
+    </header>
+
+    <ol class="timeline">
+      @for (task of travelTasks(); track task.label) {
+        <li class="timeline__item timeline__item--{{ task.status }}">
+          <span class="timeline__marker"></span>
+          <div>
+            <h3>{{ task.label }}</h3>
+            <p>{{ task.detail }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+</div>

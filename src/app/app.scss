@@ -1,0 +1,126 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #0a1221;
+}
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell__topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  background: rgba(3, 10, 22, 0.8);
+  border-bottom: 1px solid rgba(67, 91, 140, 0.45);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+@media (max-width: 900px) {
+  .shell__topbar {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    row-gap: 1rem;
+  }
+
+  .shell__actions {
+    justify-self: stretch;
+    justify-content: flex-start;
+  }
+}
+
+.shell__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: #f5f7ff;
+}
+
+.shell__logo {
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shell__tagline {
+  font-size: 0.8rem;
+  color: rgba(212, 223, 255, 0.65);
+  letter-spacing: 0.06em;
+}
+
+.shell__nav {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.shell__nav a {
+  color: rgba(198, 210, 242, 0.82);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  position: relative;
+  padding-bottom: 0.25rem;
+}
+
+.shell__nav a.active {
+  color: #6ab7ff;
+}
+
+.shell__nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35rem;
+  height: 2px;
+  background: linear-gradient(90deg, #7c4dff, #448aff);
+  border-radius: 999px;
+}
+
+.shell__nav a[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shell__actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.shell__actions button {
+  border-radius: 999px;
+  border: 1px solid rgba(133, 164, 221, 0.4);
+  background: transparent;
+  color: #d6e2ff;
+  padding: 0.55rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shell__actions button:hover {
+  transform: translateY(-2px);
+  background: rgba(140, 165, 231, 0.1);
+  box-shadow: 0 12px 32px -30px rgba(45, 101, 204, 0.9);
+}
+
+.shell__primary {
+  background: linear-gradient(135deg, #7c4dff, #448aff);
+  border: none;
+}
+
+.shell__main {
+  flex: 1 1 auto;
+  display: flex;
+}
